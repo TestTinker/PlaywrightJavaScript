@@ -26,7 +26,7 @@ This feature tests the complete purchase flow on the Swag Labs website,
     Then I should see the page title "Checkout: Your Information"
     And I enter the following information
       | First Name | Last Name                   | Zip   |
-      | Qwiik      | Digital Logistics Solutions | 62311 |
+      | MyFirstName| Digital Logistics Solutions | 62311 |
     And I click on "Continue"
     Then I should see the page title "Checkout: Overview"
     And I should see all products added to the cart with the details below

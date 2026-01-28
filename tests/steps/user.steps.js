@@ -23,8 +23,8 @@ When('I send a request to create a new user with unique name and unique email, a
 
   // Generate unique name and email
   const uniqueSuffix = Date.now();
-  const name = `Qwiik${uniqueSuffix}`;
-  const email = `qwiik${uniqueSuffix}@gorest.co.in`;
+  const name = `Name${uniqueSuffix}`;
+  const email = `email${uniqueSuffix}@gorest.co.in`;
 
   const userData = { name, email, gender, status };
 
@@ -123,8 +123,8 @@ When('I send a request to update the user with unique name and unique email, and
 
   // Generate unique name and email
   const uniqueSuffix = Date.now();
-  const name = `QwiikUpdated${uniqueSuffix}`;
-  const email = `qwiikupdated${uniqueSuffix}@gorest.co.in`;
+  const name = `UpdatedName${uniqueSuffix}`;
+  const email = `updatedemail${uniqueSuffix}@gorest.co.in`;
 
   const updatedData = { name, email, gender, status };
 

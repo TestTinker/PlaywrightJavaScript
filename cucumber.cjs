@@ -1,7 +1,7 @@
 module.exports = {
   default: {
-    paths: ['qwiik_tests/features/**/*.feature'],
-    require: ['qwiik_tests/steps/**/*.js', 'qwiik_tests/hooks/**/*.js'],
+    paths: ['tests/features/**/*.feature'],
+    require: ['tests/steps/**/*.js', 'tests/hooks/**/*.js'],
     format: ['progress', 'json:reports/cucumber-report.json'],
     publishQuiet: true
   }

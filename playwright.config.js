@@ -3,8 +3,8 @@ import { defineConfig, devices } from '@playwright/test';
 import { defineBddConfig } from 'playwright-bdd';
 
 const testDir = defineBddConfig ({
-  features: 'qwiik_tests/features/**/*.feature',
-  steps: ['qwiik_tests/steps/**/*.js', 'qwiik_tests/fixtures/fixtures.js'],
+  features: 'tests/features/**/*.feature',
+  steps: ['tests/steps/**/*.js', 'tests/fixtures/fixtures.js'],
 });
 
 /**
@@ -19,7 +19,7 @@ const testDir = defineBddConfig ({
  * @see https://playwright.dev/docs/test-configuration
  */
 export default defineConfig({
-  // testDir: './qwiik_tests',
+  // testDir: './tests',
   testDir,
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -33,7 +33,7 @@ export default defineConfig({
     ['line'],
     ['html'], 
     ['list'],
-    ['allure-playwright', {outputFolder: 'qwiik_tests/reports/allure-results'}]
+    ['allure-playwright', {outputFolder: 'tests/reports/allure-results'}]
   ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {

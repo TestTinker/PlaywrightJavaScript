@@ -1,9 +1,9 @@
 {
-  "name": "myfirstplaywright",
+  "name": "playwrightjavascript",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "clean:reports": "node qwiik_tests/utils/cleanReports.js",
+    "clean:reports": "node tests/utils/cleanReports.js",
     "ui:chromium": "npm run clean:reports && npx cucumber-js --tags \"@ui\" --world-parameters \"{\\\"browser\\\":\\\"chromium\\\"}\" --parallel 3 --format json:reports/json/chromium.json --format allure-cucumberjs/reporter",
     "ui:firefox": "npm run clean:reports && npx cucumber-js --tags \"@ui\" --world-parameters \"{\\\"browser\\\":\\\"firefox\\\"}\" --parallel 3 --format json:reports/json/firefox.json",
     "ui:webkit": "npm run clean:reports && npx cucumber-js --tags \"@ui\" --world-parameters \"{\\\"browser\\\":\\\"webkit\\\"}\" --parallel 3 --format json:reports/json/webkit.json",
