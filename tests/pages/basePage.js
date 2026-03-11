@@ -6,31 +6,80 @@ export class BasePage {
     }
 
     async navigateTo(url) {
-        await this.page.goto(url);
+        try {
+            await this.page.goto(url);
+        } catch (e) {
+            throw new Error(
+                `Failed to navigate to '${url}' due to error '${e?.message || e}'`,
+                { cause: e }
+            );
+        }
     }
 
     async verifyUrl(expectedUrl) {
-        await expect(this.page).toHaveURL(new RegExp(expectedUrl));
+        try {
+            await expect(this.page).toHaveURL(new RegExp(expectedUrl));
+        } catch (e) {
+            throw new Error(
+                `Failed to verify URL '${expectedUrl}' due to error '${e?.message || e}'`,
+                { cause: e }
+            );
+        }
     }
     
     async click(selector) {
-        await this.page.click(selector);
+        try {
+            await this.page.click(selector);
+        } catch (e) {
+            throw new Error(
+                `Failed to click on '${selector}' due to error '${e?.message || e}'`,
+                { cause: e }
+            );
+        }
     }
 
     async fill(selector, text) {
-        await this.page.fill(selector, text);
+        try {
+            await this.page.fill(selector, text);
+        } catch (e) {
+            throw new Error(
+                `Failed to fill '${selector}' with '${text}' due to error '${e?.message || e}'`,
+                { cause: e }
+            );
+        }
     }
 
     async clear(selector) {
-        await this.page.fill(selector, '');
+        try {
+            await this.page.fill(selector, '');
+        } catch (e) {
+            throw new Error(
+                `Failed to clear '${selector}' due to error '${e?.message || e}'`,
+                { cause: e }
+            );
+        }
     }
 
     async getText(selector) {
-        return await this.page.textContent(selector);
+        try {
+            return await this.page.textContent(selector);
+        } catch (e) {
+            throw new Error(
+                `Failed to get text from '${selector}' due to error '${e?.message || e}'`,
+                { cause: e }
+            );
+        }
     }
 
     async elementToBeVisible(selector) {
-        await expect(this.page.locator(selector)).toBeVisible();
+        try {
+            await expect(this.page.locator(selector)).toBeVisible();
+        } catch (e) {
+            throw new Error(
+                `Failed to verify visible element '${selector}' due to error '${e?.message || e}'`,
+                { cause: e }
+            );
+        }
     }
 
     /**
@@ -39,21 +88,28 @@ export class BasePage {
      * @param {string} optionText - Option visible text or value
      */
     async selectFromDropdown(locator, optionText) {
-        const dropdown = this.page.locator(locator);
-        await dropdown.waitFor({ state: 'visible', timeout: 5000 });
+        try {
+            const dropdown = this.page.locator(locator);
+            await dropdown.waitFor({ state: 'visible', timeout: 5000 });
 
-        // Try selecting by label first, then value
-        const options = await dropdown.locator('option').allTextContents();
-        const matchByLabel = options.find(o => o.trim() === optionText.trim());
+            // Try selecting by label first, then value
+            const options = await dropdown.locator('option').allTextContents();
+            const matchByLabel = options.find(o => o.trim() === optionText.trim());
 
-        if (matchByLabel) {
-            await dropdown.selectOption({ label: optionText.trim() });
-        } else {
-            await dropdown.selectOption({ value: optionText.trim() });
+            if (matchByLabel) {
+                await dropdown.selectOption({ label: optionText.trim() });
+            } else {
+                await dropdown.selectOption({ value: optionText.trim() });
+            }
+
+            // Optional wait for UI update
+            await this.page.waitForTimeout(500);
+        } catch (e) {
+            throw new Error(
+                `Failed to select '${optionText}' from '${locator}' due to error '${e?.message || e}'`,
+                { cause: e }
+            );
         }
-
-        // Optional wait for UI update
-        await this.page.waitForTimeout(500);
     }
 
 }
