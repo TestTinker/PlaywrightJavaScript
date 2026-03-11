@@ -6,7 +6,7 @@ Tests are executed in parallel across multiple browsers, and HTML reports are ge
 ---
 
 ## **Project Structure**
-
+- `allure-results/` - Folder for JSON, CSV, videos and screenshot sused to generate the Allure report.
 - `tests/features/` – Feature files for Cucumber BDD scenarios.
 - `tests/steps/` – Step definitions for UI and API scenarios.
 - `tests/pages/` – Page Object Model (POM) classes for UI automation.
@@ -14,7 +14,7 @@ Tests are executed in parallel across multiple browsers, and HTML reports are ge
 - `tests/hooks/` – Cucumber hooks for setup, teardown, screenshots, and videos.
 - `tests/models/` – Data models used in test automation.
 - `tests/utils/` – Utility scripts (e.g., `cleanReports.js`).
-- `reports/` – Folder for JSON, screenshots, videos, and HTML reports.
+- `reports/` – Folder for JSON, screenshots, videos, and HTML reports used to generate the HTML report.
 
 ---
 
