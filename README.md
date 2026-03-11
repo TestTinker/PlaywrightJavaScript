@@ -38,15 +38,14 @@ npx playwright install
 
 | Script | Description |
 |--------|-------------|
-| `npm run clean:reports` | Cleans the `reports` folder (JSON, screenshots, videos) before running tests. |
+| `npm run ui:all-show-report` | Run UI tests on **all browsers in parallel**, then generate Allure report. |
 | `npm run ui:chromium` | Run UI tests tagged `@ui` on **Chromium** in parallel (3 threads), output JSON to `reports/json/chromium.json`. |
 | `npm run ui:firefox` | Run UI tests tagged `@ui` on **Firefox** in parallel (3 threads), output JSON to `reports/json/firefox.json`. |
 | `npm run ui:webkit` | Run UI tests tagged `@ui` on **WebKit** in parallel (3 threads), output JSON to `reports/json/webkit.json`. |
-| `npm run ui:all` | Run UI tests on **all browsers in parallel**, then generate HTML report. |
 | `npm run api` | Run API tests tagged `@api` in parallel (3 threads), output JSON to `reports/json/api.json`, then generate report. |
 | `npm run test:all` | Run **all UI and API tests in parallel** and generate a consolidated HTML report. |
 | `npm run report` | Generate HTML report from JSON files using `generateReport.mjs`. |
-
+| `npm run clean:reports` | Cleans the `reports` folder (JSON, screenshots, videos) before running tests. |
 ---
 
 ## **Test Execution Examples**
