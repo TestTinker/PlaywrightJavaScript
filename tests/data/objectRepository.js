@@ -16,8 +16,20 @@ export const loginSelectors = {
 };
 
 export const inventorySelectors = {
-  addToCartBtn: (productName) => `//div[normalize-space()='${productName}']/ancestor::div[@class='inventory_item_description']//button[normalize-space()='Add to cart']`,
-  removeBtn: (productName) => `//div[normalize-space()='${productName}']/ancestor::div[@class='inventory_item_description']//button[normalize-space()='Remove']`,
+  addToCartBtn: (productName) => {
+    const slug = productName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return `[data-test="add-to-cart-${slug}"]`;
+  },
+  removeBtn: (productName) => {
+    const slug = productName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    return `[data-test="remove-${slug}"]`;
+  },
   cartIcon: '.shopping_cart_link',
   productSortSelect: '[data-test="product-sort-container"]',
 };
