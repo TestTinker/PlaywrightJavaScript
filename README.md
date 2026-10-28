@@ -32,6 +32,11 @@ npm install
 npx playwright install
 ```
 
+3. Make sure Allure is installed:
+
+```bash
+npm install --save-dev allure-cucumberjs 
+```
 ---
 
 ## **Available npm Scripts**
@@ -45,6 +50,7 @@ npx playwright install
 | `npm run api` | Run API tests tagged `@api` in parallel (3 threads), output JSON to `reports/json/api.json`, then generate report. |
 | `npm run test:all` | Run **all UI and API tests in parallel** and generate a consolidated HTML report. |
 | `npm run report` | Generate HTML report from JSON files using `generateReport.mjs`. |
+| `npm run allure-report` | Generate Allure report. |
 | `npm run clean:reports` | Cleans the `reports` folder (JSON, screenshots, videos) before running tests. |
 ---
 
@@ -74,10 +80,16 @@ npm run api
 npm run test:all
 ```
 
-- **Generate report manually from existing JSONs:**
+- **Generate HTML report manually from existing JSONs:**
 
 ```bash
 npm run report
+```
+
+- **Generate Allure report:**
+
+```bash
+npm run allure-report
 ```
 
 ---
@@ -87,6 +99,7 @@ npm run report
 - JSON files are saved under `reports/json/`.  
 - Screenshots and videos (for UI tests) are saved under `reports/screenshots/` and `reports/videos/`.  
 - HTML report is generated in `reports/html/index.html` and will automatically open after generation.
+- Allure report is generated in `reports/allure-report` and will automatically open after generation include the screenshots each steps and videos in the teardown.
 
 ---
 
